@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>A Little Surprise For You 💝</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+    }
+
+    /* 🌸 Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* ✨ Particles */
+    .particle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: rgba(255,255,255,0.6);
+      border-radius: 50%;
+      animation: moveParticle linear infinite;
+    }
+
+    @keyframes moveParticle {
+      from {
+        transform: translateY(0);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(12px);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 350px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      animation: fadeIn 2s ease;
+      transition: transform 0.8s ease;
+    }
+
+    .card.active {
+      transform: scale(1.05);
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background: white;
+      color: #ff5c8a;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.5s;
+    }
+
+    button.fade {
+      opacity: 0;
+      transform: scale(0.8);
+      pointer-events: none;
+    }
+
+    #typing {
+      margin-top: 20px;
+      font-size: 17px;
+      display: none;
+      min-height: 80px;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <h1>Hey Aami ❤️</h1>
+
+  <p>
+    Wishing you Happy New year stay happy,<br> 
+    Keep a smile .
+  </p>
+
+  <button id="btn" onclick="startSurprise()">Cick  This 🫶</button>
+
+  <div id="typing"></div>
+</div>
+
+<!-- 🎵 Music -->
+<audio id="music" loop>
+  <source src="https://files.catbox.moe/4m9h3v.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  /* 💌 Typing text */
+  const text = "This little website is just my way of saying...\nYou mean a lot to me ❤️\nAnd you always will.";
+  let index = 0;
+
+  function startSurprise() {
+    document.getElementById("music").play();
+    document.getElementById("btn").classList.add("fade");
+    document.getElementById("card").classList.add("active");
+
+    setTimeout(() => {
+      document.getElementById("typing").style.display = "block";
+      typeText();
+    }, 600);
+  }
+
+  function typeText() {
+    if (index < text.length) {
+      document.getElementById("typing").innerHTML +=
+        text.charAt(index) === "\n" ? "<br>" : text.charAt(index);
+      index++;
+      setTimeout(typeText, 60);
+    }
+  }
+
+  /* 🌸 Floating hearts generator */
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = 5 + Math.random() * 5 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+  }, 500);
+
+  /* ✨ Particles generator */
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement("div");
+    p.className = "particle";
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.animationDuration = 6 + Math.random() * 6 + "s";
+    p.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(p);
+  }
+</script>
+
+</body>
+</html>
